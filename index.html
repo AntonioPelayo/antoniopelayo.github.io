@@ -4,13 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Antonio Pelayo</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
     <nav>
         <a href="index.html">Home</a>
         <a href="pages/projects.html">Projects</a>
-        <!-- <a href="pages/activity-grid.html">Activity Grid</a> -->
     </nav>
     <main>
         <div class="intro">
@@ -21,17 +20,28 @@
                 recommendation models to user-facing applications.
             </p>
             <p>
-                You'll find me on trail as often as exploring data in a Jupyter
-                notebook.
+                You can find me drawing hiking routes and nerding out on gear
+                as often as exploring data in a Jupyter notebook.
             </p>
             <div class="contact-links">
-                [ Github: <a target="_blank" href="https://github.com/AntonioPelayo">AntonioPelayo</a> ]
-                [ LinkedIn: <a target="_blank" href="https://www.linkedin.com/in/antoniopelayo/">AntonioPelayo</a> ]
-                <br>
-                [ Strava: <a target="_blank" href="https://strava.com/athletes/AntonioPelayo">AntonioPelayo</a> ]
-                [ Email: <a target="_blank" href="mailto:apelayo.py@gmail.com">apelayo.py@gmail.com</a> ]
+                [ <a target="_blank" href="mailto:apelayo.py@gmail.com">Email</a> ]
+                [ <a target="_blank" href="https://github.com/AntonioPelayo">GitHub</a> ]
+                [ <a target="_blank" href="https://www.linkedin.com/in/antoniopelayo/">LinkedIn</a> ]
+                [ <a target="_blank" href="https://strava.com/athletes/AntonioPelayo">Strava</a> ]
             </div>
         </div>
+        <section class="activity">
+            <div class="activity-header">
+                <h2>On trail</h2>
+                <select id="activity-range" aria-label="Date range"></select>
+            </div>
+            <div class="activity-months" id="activity-months"></div>
+            <div class="activity-grid" id="activity-grid"></div>
+            <div class="activity-legend" id="activity-legend"></div>
+            <div class="activity-totals" id="activity-totals"></div>
+            <div class="activity-tooltip" id="activity-tooltip" hidden></div>
+        </section>
     </main>
+    <script src="assets/js/activity-grid.js"></script>
 </body>
 </html>

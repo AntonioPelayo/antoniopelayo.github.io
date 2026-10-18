@@ -1,4 +1,7 @@
-admin/
+.claude/
+.vscode/
+
+dev/
 venv/
 
 .DS_Store
