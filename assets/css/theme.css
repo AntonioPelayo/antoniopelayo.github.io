@@ -65,16 +65,24 @@ nav a[aria-current="page"] {
     color: var(--text);
 }
 
-h1 {
-    font-size: 1.25rem;
+h1, h2, h3 {
     font-weight: 600;
-    margin: 0 0 0.25rem;
+    line-height: 1.3;
 }
 
-h2, h3 {
+h1 {
+    font-size: 1.5rem;
+    margin: 0 0 0.5rem;
+}
+
+h2 {
+    font-size: 1.2rem;
+    margin: 2.5rem 0 0.75rem;
+}
+
+h3 {
     font-size: 1rem;
-    font-weight: 600;
-    margin: 1.5rem 0 0.75rem;
+    margin: 1.5rem 0 0.5rem;
 }
 
 p {
@@ -163,6 +171,19 @@ button:hover, .btn:hover {
 /* Generic components. */
 .muted {
     color: var(--muted);
+}
+
+/* Responsive columns: side by side when there is room, stacked on
+   narrow screens. Used for dashboard charts. */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 1.5rem;
+    margin-block: 1.5rem;
+}
+
+.grid > * {
+    min-width: 0;
 }
 
 .card {

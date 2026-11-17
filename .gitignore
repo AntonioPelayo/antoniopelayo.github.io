@@ -1,6 +1,7 @@
 .claude/
 .vscode/
 
+data/
 dev/
 venv/
 

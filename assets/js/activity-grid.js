@@ -1,5 +1,11 @@
-// Renders the activity grid on the homepage from data/activity-data.json,
-// which dev/scripts/build_activity_data.py generates.
+// Renders the activity grid on the homepage from activity-data.json, which
+// dev/scripts/build_activity_data.py generates and bin/update-activity-grid.sh
+// uploads to Supabase Storage. Falls back to the local (gitignored) copy.
+
+const DATA_URLS = [
+    "https://hiuucmyoscyiihufckwi.supabase.co/storage/v1/object/public/site-data/activity-data.json",
+    "data/activity-data.json",
+];
 
 const CATEGORIES = {
     hiking: "Hike",
@@ -132,11 +138,16 @@ function hideTooltip() {
 
 async function init() {
     let data = {};
-    try {
-        const res = await fetch("data/activity-data.json", { cache: "no-cache" });
-        if (res.ok) data = await res.json();
-    } catch {
-        // Opened over file:// -- fetch is blocked; serve with `python3 -m http.server`.
+    for (const url of DATA_URLS) {
+        try {
+            const res = await fetch(url, { cache: "no-cache" });
+            if (res.ok) {
+                data = await res.json();
+                break;
+            }
+        } catch {
+            // Network error, or opened over file:// -- try the next source.
+        }
     }
     window.activityData = data;
 
