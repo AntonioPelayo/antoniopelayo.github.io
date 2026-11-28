@@ -157,7 +157,18 @@
     color: var(--bg);
 }
 
-.project h2 {
+.project-group + .project-group {
+    margin-top: 2rem;
+}
+
+.project-group > h2 {
+    font-size: 1rem;
+    color: var(--muted);
+    margin: 0 0 0.25rem;
+}
+
+.project h3 {
+    font-size: 1.2rem;
     margin: 0 0 0.25rem;
 }
 
