@@ -28,12 +28,18 @@ for arg in "$@"; do
     [ "$arg" = "--no-upload" ] || set -- "$@" "$arg"
 done
 
-"$python" "$repo_dir/dev/scripts/build_activity_data.py" "$@"
+"$python" "$repo_dir/scripts/build_activity_data.py" "$@"
 
 [ "$upload" = 1 ] || exit 0
 
-npx --yes supabase@3.1.0 storage cp --remote --experimental --yes \
-    --workdir "$repo_dir/../db" \
+supabase() {
+    npx --yes supabase@3.1.0 "$@" --remote --experimental --yes --workdir "$repo_dir/../db"
+}
+
+# storage cp can't overwrite an existing object (409 KeyAlreadyExists),
+# so remove the old copy first. rm fails harmlessly if it isn't there yet.
+supabase storage rm ss:///site-data/activity-data.json || true
+supabase storage cp \
     --content-type application/json \
     --cache-control "max-age=300" \
     "$output" ss:///site-data/activity-data.json

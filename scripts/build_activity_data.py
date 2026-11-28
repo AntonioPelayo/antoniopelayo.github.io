@@ -12,9 +12,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zoneinfo import ZoneInfo
 
-DEV = Path(__file__).resolve().parent.parent
-REPO = DEV.parent
-# GARMIN_FIT_DIR = REPO.parent.parent / "data" / "GARMIN" / "Activity"
+REPO = Path(__file__).resolve().parent.parent
+DEV = REPO / "dev"
 GARMIN_FIT_DIR = REPO.parent.parent / "data" / "GARMIN" / "Activity"
 MANUAL_CSV = DEV / "data" / "activities.csv"
 OUTPUT_JSON = REPO / "data" / "activity-data.json"
